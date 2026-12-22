@@ -41,6 +41,7 @@ Everything you can do with the mouse and keyboard on the canvas, on one page. Us
 | Action | Gesture |
 |---|---|
 | Move a segment | drag it |
+| Leave the box at another side | drag the first or last segment past the edge of the box |
 | Move a corner | drag it |
 | Add a step | `Alt`+drag a segment, or double-click and drag |
 | Remove a corner | double-click it |

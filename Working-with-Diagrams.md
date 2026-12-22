@@ -104,6 +104,7 @@ Lines are always made of horizontal and vertical segments.
 | To… | Do this |
 |---|---|
 | move a segment sideways | drag it |
+| lead the line out of another side of a box | drag its first or last segment past the edge of the box (from version 1.2.0) |
 | move a corner | drag the corner |
 | add a step | `Alt`-drag a segment (or double-click and drag) |
 | remove a corner | double-click the corner |
