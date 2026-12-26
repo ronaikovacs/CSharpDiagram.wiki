@@ -1,51 +1,51 @@
-# CSD — C# Diagram
-
-**Draw UML class diagrams in VS Code or Visual Studio. Save them as plain C#.**
-
-A `.csd` file is a C# file with type declarations and a few layout attributes. VS Code and Visual Studio open it as a diagram you can drag around. Every change you make in the diagram is written back into the C# text, so the file stays readable, diffable and easy to review.
-
-![A diagram made with CSD](https://github.com/ronaikovacs/CSharpDiagram/raw/HEAD/examples/UmlDiagrams/UmlDiagrams.svg)
-
-## Start here
-
-| I want to… | Read |
-|---|---|
-| install the extension | [Installation](https://github.com/ronaikovacs/CSharpDiagram/wiki/Installation) (VS Code) |
-| make my first diagram in 10 minutes | [Getting Started](https://github.com/ronaikovacs/CSharpDiagram/wiki/Getting-Started) |
-| find out how to do something in the diagram | [Working with Diagrams](https://github.com/ronaikovacs/CSharpDiagram/wiki/Working-with-Diagrams) |
-| look up a mouse or keyboard action | [Mouse and Keyboard](https://github.com/ronaikovacs/CSharpDiagram/wiki/Mouse-and-Keyboard) |
-| turn existing C# code into a diagram | [Code and Diagrams](https://github.com/ronaikovacs/CSharpDiagram/wiki/Code-and-Diagrams) |
-| understand what is inside a `.csd` file | [CSD Files Explained](https://github.com/ronaikovacs/CSharpDiagram/wiki/CSD-Files-Explained) |
-| know why a line is (or isn't) drawn | [How Relationships Are Drawn](https://github.com/ronaikovacs/CSharpDiagram/wiki/How-Relationships-Are-Drawn) |
-| look up an attribute | [Attribute Cheat Sheet](https://github.com/ronaikovacs/CSharpDiagram/wiki/Attribute-Cheat-Sheet) |
-| use CSD in Visual Studio | [CSD in Visual Studio](https://github.com/ronaikovacs/CSharpDiagram/wiki/CSD-in-Visual-Studio) |
-| fix a problem | [Troubleshooting and FAQ](https://github.com/ronaikovacs/CSharpDiagram/wiki/Troubleshooting-and-FAQ) |
-
-## The idea in 30 seconds
+**CSD (C# Diagram) is a way to write UML class diagrams as C#, and an extension for VS Code and Visual Studio that shows and edits them by drag and drop.**
 
 ```csharp
-using Csd;
-
-[Position(40, 40)]
+[Position(40, 60)]
 public class Order
 {
-    public Customer Buyer { get; }               // ← drawn as a line to Customer
+    public decimal Total { get; }
+    public Customer Buyer { get; }
     [Composition]
-    public List<OrderLine> Lines { get; }        // ← drawn as a filled diamond, multiplicity *
+    public List<OrderLine> Lines { get; }
 }
 
-[Position(360, 40)]
-public class Customer { public string Name { get; } }
+[Position(400, 60)]
+public class Customer
+{
+    public string Name { get; }
+}
 
-[Position(40, 240)]
-public class OrderLine { public int Quantity { get; } }
+[Position(43, 220)]
+public class OrderLine
+{
+    public int Quantity { get; }
+}
 ```
 
-- **The model is C#.** Types and members are written as in C#, without method bodies.
-- **The layout is attributes.** `[Position]`, `[Composition]` and friends say where boxes go and how lines look.
-- **Lines come from the code.** A property of type `Customer` *is* the association. You never draw a line that the code doesn't back.
-- **The text is the source of truth.** The diagram never stores anything else. Edit the text, and the diagram follows; drag a box, and one attribute changes.
+![home](https://raw.githubusercontent.com/wiki/ronaikovacs/CSharpDiagram/images/home.svg)
 
-## Where the details live
+That is a complete diagram. The types and members are plain C#; a few attributes say where the boxes are and how the lines look. Save it as a `.csd` file, and the editor opens it as the picture above. Drag a box, and one `[Position]` in the text changes. Edit the text, and the picture follows.
 
-This guide is for learning and looking things up. The exact rules are in the specification: [csd-syntax.md](https://github.com/ronaikovacs/CSharpDiagram/blob/main/docs/csd-syntax.md) for the file format.
+## Why it is useful
+
+- **From code to diagram in two clicks.** Right-click your `.cs` files or a folder → **Create .csd**.
+- **From diagram to code just as fast.** Design the classes first, then **Generate C# Skeleton…** writes one `.cs` file per type.
+- **Nothing new to learn for a C# developer.** A property of type `Customer` *is* the association, `List<OrderLine>` *is* the multiplicity `*`.
+- **It lives with your code.** A `.csd` is a small text file: commit it, compare versions, review it in a pull request.
+- **The diagram can't lie.** Every line comes from the code in the file. There are no loose arrows.
+
+## Pages
+
+| Page | What you find there |
+|---|---|
+| [How to Install](How-to-Install) | VS Code and Visual Studio, updating, .NET |
+| [Basic Concept](Basic-Concept) | how C# becomes a diagram, and your first diagram step by step |
+| [Syntax](Syntax) | every concept as code and picture: types, members, relationships, multiplicity, generics, notes |
+| [Attributes](Attributes) | the diagram's own attributes: `Position`, `From`, `To`, `Draw`, … |
+| [Diagram Editing](Diagram-Editing) | the controls on the diagram, what they do, and the diagram settings |
+| [File Management](File-Management) | diagram from code, code from diagram, updating, exporting; where it all is in each editor |
+| [Shortcuts](Shortcuts) | mouse and keyboard on one page |
+| [Problems and FAQ](Problems-and-FAQ) | when something doesn't work, and common questions |
+
+The exact rules of the format are in the specification, [csd-syntax.md](https://github.com/ronaikovacs/CSharpDiagram/blob/main/docs/csd-syntax.md).
