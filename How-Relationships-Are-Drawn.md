@@ -25,9 +25,26 @@ A line is drawn only when **both types are declared in the same `.csd`** and nei
 | `B` | nothing (it means exactly one) |
 | `B?` | `0..1` |
 | `B[]`, `List<B>`, `IEnumerable<B>`, `IReadOnlyList<B>`, `HashSet<B>`, … | `*` |
-| `Dictionary<K, B>` | `0..1`, with a small `key : K` box at `A` (a qualified association) |
+| `Dictionary<K, B>`, `FrozenDictionary<K, B>`, … | `0..1`, with a small `key : K` box at `A` (a [qualified association](#qualified-associations)) |
+| `ILookup<K, B>`, `Dictionary<K, List<B>>` | `*`, with the same box |
 
 So to say "an order has many lines", you write `List<OrderLine> Lines`, and the `*` follows. To change it on the canvas, double-click the multiplicity: CSD rewrites the type.
+
+## Qualified associations
+
+A dictionary says "give me a key, get a `B`". UML draws the key in a small box at the owner's end: the **qualifier**.
+
+| C# | Qualifier box |
+|---|---|
+| `Dictionary<string, Product> BySku` | `key : string` |
+| `[Qualifier("sku")] Dictionary<string, Product> BySku` | `sku : string` |
+| `Dictionary<(string shelf, int slot), Product> ByPlace` | two lines: `shelf : string`, `slot : int` |
+
+To change them on the canvas, double-click the qualifier box: see [Working with Diagrams](https://github.com/ronaikovacs/CSharpDiagram/wiki/Working-with-Diagrams#qualifiers).
+
+## Generic base types
+
+`class OrderRepository : Repository<Order>` gets a label on its line to `Repository<T>`: `«bind» T → Order`. Several type parameters are on a line each. A type parameter passed on under the same name has no label.
 
 ## Members drawn as lines aren't listed in the box
 

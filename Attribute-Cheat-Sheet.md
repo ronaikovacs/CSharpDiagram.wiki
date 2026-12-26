@@ -12,6 +12,7 @@ New to the format? Start with [CSD Files Explained](https://github.com/ronaikova
 | `Exclude` | `Exclude("Shop.Orders.Internal.*")` | types left out of `Include` |
 | `MemberStyle` | `MemberStyle(MemberStyleKind.CSharp)` | `Uml` (default) or `CSharp` member lines |
 | `ShowTypeVisibility` | `ShowTypeVisibility` | shows `+` / `-` before type names |
+| `ShowTemplateBoxes` | `ShowTemplateBoxes` | type parameters in a dashed box, with their constraints |
 | `Canvas` | `Canvas(2000, 1200)` | canvas size |
 | `Note` | `Note("Draft", 600, 40)` | free note at (x, y) |
 | `ShowDependencies` | `ShowDependencies(DependencySource.Parameter)` | show "uses" lines (see below) |
@@ -35,6 +36,7 @@ New to the format? Start with [CSD Files Explained](https://github.com/ronaikova
 | `Aggregation` | `Aggregation` | hollow diamond |
 | `Composition` | `Composition` | filled diamond |
 | `NoEdge` | `NoEdge` | no line; list the member in the box |
+| `Qualifier` | `Qualifier("sku")` | names the qualifier of a dictionary or lookup; one name per part of a tuple key |
 | `Label` | `Label(10, -20)` | move the role name, relative to the line's middle |
 | `From` | `From(Side.Right, 0.3)` | where the line leaves the box (side, 0–1 along it) |
 | `To` | `To(Side.Left)` | where it meets the target box |

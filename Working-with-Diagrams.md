@@ -49,6 +49,14 @@ Right-click → **Kind** → class, abstract class, static class, interface, str
 - Right-click → **Colour** to pick a fill colour.
 - Right-click → **Collapse** shows only the header. **Expand** brings the members back.
 
+### Type parameters (generics)
+
+Right-click → **Type Parameters…** to add, rename or remove type parameters and set their constraints (`class, IEntity, new()`).
+
+- The rest of the file follows. A new type parameter is filled in as `object` where the type is used: `Repository<Order>` becomes `Repository<Order, object>`.
+- A type parameter that is still used inside the type can't be removed; the popup says where it is used.
+- To see them as UML draws them, in a dashed box with the constraints, turn on **Type parameters in a dashed box (UML)** in **Diagram Settings…**. Double-click that box to edit them.
+
 ### Delete a type
 
 Select it and press `Delete`, or right-click → **Delete Type**. Its members and the lines to it go too.
@@ -80,6 +88,10 @@ The form shows a preview of the C# line it will write. `Enter` saves, `Esc` canc
 ### Rename a member drawn as a line
 
 A property like `Customer Buyer` is drawn as a line, not as a text row (see [How Relationships Are Drawn](https://github.com/ronaikovacs/CSharpDiagram/wiki/How-Relationships-Are-Drawn)). Double-click its **role name** (`+ Buyer`) or its **multiplicity** next to the line. The popup changes the name and the multiplicity: `1`, `0..1` or `*`. CSD rewrites the C# type for you (`Customer`, `Customer?`, `List<Customer>`).
+
+### Qualifiers
+
+A dictionary or lookup is drawn with its key in a small box (see [Qualified associations](https://github.com/ronaikovacs/CSharpDiagram/wiki/How-Relationships-Are-Drawn#qualified-associations)). Double-click that box, the role name or the multiplicity to add, rename or remove qualifiers. Adding the first one to a plain association turns it into a dictionary; removing the last one gives a list, `List<Customer>` (`*`).
 
 ## Lines
 
@@ -139,6 +151,7 @@ Right-click the background → **Diagram Settings…**:
 |---|---|
 | Title | the diagram's title |
 | Member style | `+ Name : string` (UML) or `+ string Name` (C#) |
+| Type parameters in a dashed box (UML) | `Repository<T>` in the name, or a dashed box with the constraints |
 | Dependencies | which dashed "uses" lines to show (method parameters, return types, …) |
 | Include / Exclude | which namespaces and types **Update from Code** brings in |
 

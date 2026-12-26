@@ -26,6 +26,7 @@ Everything you can do with the mouse and keyboard on the canvas, on one page. Us
 | Arrange | right-click the background → **Arrange All**; with several boxes selected, right-click one → **Arrange Selection** |
 | Resize | drag the square at the bottom-right of a selected box |
 | Rename | double-click the name |
+| Edit type parameters | right-click → **Type Parameters…**, or double-click the dashed box |
 | Add a member | click the **+** on the box edge |
 | Connect to another box | drag the circle on the right of the header onto the other box |
 
@@ -34,7 +35,7 @@ Everything you can do with the mouse and keyboard on the canvas, on one page. Us
 | Action | Gesture |
 |---|---|
 | Edit | double-click the member line |
-| Edit a member drawn as a line | double-click its role name or multiplicity |
+| Edit a member drawn as a line | double-click its role name, multiplicity or qualifier box |
 
 ## Lines
 
